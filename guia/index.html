@@ -1,47 +1,77 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="iccmonit v2 — monitor local e seguro para sessões Claude Code">
-  <title>iccmonit v2</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b0c10;--card:#151820;--line:#2a2f3a;--text:#f3f4f6;--muted:#a7afbd;--accent:#6C67BD}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
-    main{max-width:980px;margin:auto;padding:72px 24px}h1{font-size:clamp(2.7rem,8vw,5.5rem);line-height:.95;margin:0}
-    h1 span{color:var(--accent)}h2{margin-top:64px}.lead{font-size:1.25rem;color:var(--muted);max-width:680px}
-    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.button{padding:12px 18px;border-radius:10px;background:var(--accent);color:#1d1405;text-decoration:none;font-weight:700}
-    .button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:14px}
-    .card p{color:var(--muted)}pre{background:#050608;border:1px solid var(--line);padding:18px;border-radius:12px;overflow:auto}
-    code{color:#f2c46d}@media(max-width:720px){.grid{grid-template-columns:1fr}}
-  </style>
-</head>
-<body>
-<main>
-  <p>ARCKHÉ · Python · Textual</p>
-  <h1>iccmonit <span>v2</span></h1>
-  <p class="lead">Visêo consolidada das sessões Claude Code, da máquina e dos serviços locais — com recursos sensíveis desativados por padrêo.</p>
-  <div class="buttons">
-    <a class="button" href="https://github.com/linnoff88-dev/arckhe-iccmonitv2">Ver no GitHub</a>
-    <a class="button alt" href="#inicio">Como instalar</a>
-  </div>
-  <section class="grid">
-    <article class="card"><h2>Local primeiro</h2><p>O modo web usa somente <code>127.0.0.1</code>. Acesso remoto é feito com túnel SSH.</p></article>
-    <article class="card"><h2>Privacidade</h2><p>Chat, transcripts e logs sêo opt-in. Caminhos completos e IDs nêo entram no prompt geral.</p></article>
-    <article class="card"><h2>Controle</h2><p>Ações Docker e probes de autenticaçêo ficam bloqueados até habilitaçêo explícita.</p></article>
-  </section>
-  <section id="inicio">
-    <h2>Começar</h2>
-    <pre><code>git clone git@github.com:linnoff88-dev/iccmonitv2.git
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="description" content="iccmonit v2 — monitor local e seguro para sessões Claude Code"> <title>iccmonit v2</title> <style>:root{color-scheme:dark;--bg:#0b0c10;--card:#151820;--line:#2a2f3a;--text:#f3f4f6;--muted:#a7afbd;--accent:#6C67BD}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:72px 24px}h1{font-size:clamp(2.7rem,8vw,5.5rem);line-height:.95;margin:0}h1 span{color:var(--accent)}h2{margin-top:64px}.lead{font-size:1.25rem;color:var(--muted);max-width:680px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.button{padding:12px 18px;border-radius:10px;background:var(--accent);color:#1d1405;text-decoration:none;font-weight:700}.button.alt{background:0 0;color:var(--text);border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:14px}.card p{color:var(--muted)}pre{background:#050608;border:1px solid var(--line);padding:18px;border-radius:12px;overflow:auto}code{color:#f2c46d}@media(max-width:720px){.grid{grid-template-columns:1fr}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <main> <p>ARCKHÉ · Python · Textual</p> <h1>iccmonit <span>v2</span></h1> <p class="lead">Visão consolidada das sessões Claude Code, da máquina e dos serviços locais — com recursos sensíveis desativados por padrão.</p> <div class="buttons"> <a class="button" href="https://github.com/linnoff88-dev/arckhe-iccmonitv2">Ver no GitHub</a> <a class="button alt" href="#inicio">Como instalar</a> </div> <section class="grid"> <article class="card"><h2>Local primeiro</h2><p>O modo web usa somente <code>127.0.0.1</code>. Acesso remoto é feito com túnel SSH.</p></article> <article class="card"><h2>Privacidade</h2><p>Chat, transcripts e logs são opt-in. Caminhos completos e IDs não entram no prompt geral.</p></article> <article class="card"><h2>Controle</h2><p>Ações Docker e probes de autenticação ficam bloqueados até habilitação explícita.</p></article> </section> <section id="inicio"> <h2>Começar</h2> <pre><code>git clone git@github.com:linnoff88-dev/iccmonitv2.git
 cd iccmonitv2
-./start.sh</code></pre>
-    <h2>Modo web local</h2>
-    <pre><code>./start.sh web
+./start.sh</code></pre> <h2>Modo web local</h2> <pre><code>./start.sh web
 # acesso remoto seguro:
-ssh -L 8000:127.0.0.1:8000 usuario@maquina</code></pre>
-  </section>
-</main>
-</body>
-</html>
+ssh -L 8000:127.0.0.1:8000 usuario@maquina</code></pre> </section> </main> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
